@@ -1,0 +1,67 @@
+# ManeStyle
+
+`[ManeStyle]` switches the default inspector to Mane layout: framed blocks, a fixed label column, and foldout groups. Put it on a `MonoBehaviour`, a `ScriptableObject`, or a custom inspector type. All `ManeEditor` subclasses inherit it.
+
+```csharp
+using Mane.Unity;
+using UnityEngine;
+
+[ManeStyle]
+public class EnemyConfig : ScriptableObject
+{
+    public float health;
+
+    [Space]
+    [Header("Combat")]
+    public float damage;
+
+    [Foldout("Advanced")]
+    public float critChance;
+    public float critMultiplier;
+}
+```
+
+## How blocks split
+
+In a ManeStyle inspector:
+
+- `Space` starts a new visual block.
+- `Header("Title")` starts a new block and adds a section title.
+- `Foldout("Title")` starts a `FoldoutBlock` (persisted in EditorPrefs). Fields stay in that foldout until the next `Space` / `Header` / `Foldout`.
+
+Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path.
+
+> **Screenshot:** `mane-style-inspector.png` — same component, default Unity inspector vs ManeStyle blocks. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/mane-style-inspector.png`.
+
+## Custom inspectors
+
+Subclass `ManeEditor` (`Mane.Unity.Editor`), assign a UXML on the editor script, and override `BuildInspector` to bind controls. If the UXML field is empty, the inspector logs an error and stays empty.
+
+```csharp
+using Mane.Unity.Editor;
+using UnityEditor;
+using UnityEngine.UIElements;
+
+[CustomEditor(typeof(MyComponent))]
+public class MyComponentEditor : ManeEditor
+{
+    protected override void BuildInspector(VisualElement root)
+    {
+        // Query named fields from the assigned UXML and bind them.
+    }
+}
+```
+
+Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEditor` with its own USS. The attribute is for default inspectors (or editors that should share Mane chrome).
+
+## Reusable editor controls
+
+| Type | Use |
+| --- | --- |
+| `ManeEditorStyles.Apply(root)` | Attach USS (`mie-root`, optional field layout). |
+| `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. |
+| `FoldoutBlock` | Framed foldout with persisted state. |
+| `HeaderToggle` | Section checkbox that shows/hides content. |
+| `LimitedValueField` | Int field with custom labels for 0 / negative (used by Max TMPro Size). |
+
+`UIElementsTools.LoadUSS` / `LoadUXML` load assets next to a script type.
