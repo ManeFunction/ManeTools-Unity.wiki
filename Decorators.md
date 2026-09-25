@@ -28,10 +28,10 @@ Types: `Info`, `Warning`, `Error`, `None`.
 On a collection the box belongs to the collection, not to each element.
 
 ```csharp
-[InfoBox("Assign a prefab or this will spawn nothing.", InfoBoxType.Warning, nameof(IsPrefabAssigned))]
+[InfoBox("Assign a prefab or this will spawn nothing.", InfoBoxType.Warning, nameof(IsAssigned))]
 [SerializeField] private GameObject prefab;
 
-private bool IsPrefabAssigned => prefab != null;
+private bool IsAssigned => prefab != null;
 ```
 
 ![InfoBox example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/info-box.png)
@@ -71,7 +71,7 @@ Enable, disable (read only), or hide a field.
 - `hide: true` hides instead of disabling.
 
 ```csharp
-public bool useCustomRadius;
+[SerializeField] private bool useCustomRadius;
 
 [AvailableIf(nameof(useCustomRadius), hide: true)]
 [SerializeField] private float customRadius;
