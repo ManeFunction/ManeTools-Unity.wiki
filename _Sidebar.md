@@ -4,6 +4,7 @@
 - [[ManeStyle]]
 - [[Decorators]]
 - [[Property Drawers]]
+- [[Inspector Attributes]]
 - [[Serializable DateTime]]
 - [[Interface Serialization]]
 - [[Color Picker]]
