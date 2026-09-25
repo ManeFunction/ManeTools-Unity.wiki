@@ -34,6 +34,4 @@ If you are still using IMGUI, you should stop and move to UI Toolkit. That is wh
 
 Runtime and editor code for the same feature are documented together.
 
-Decorators and property drawers are inspector behavior: stack decorators, and keep a single property drawer per field.
-
 Package id: `com.manefunction.tools-unity`.
