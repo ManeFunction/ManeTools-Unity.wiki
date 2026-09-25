@@ -8,7 +8,7 @@ A property drawer **replaces** the field control. Unity allows one drawer per fi
 [InfoBox("Ground checks use this layer.", InfoBoxType.Info)]
 [AvailableIf(nameof(_useCustomLayer))]
 [LayerSelector]
-public int groundLayer;
+[SerializeField] private int groundLayer;
 ```
 
 Attributes below are in `Mane.Unity`. Type drawers (no attribute of your own) are linked at the bottom.
@@ -20,12 +20,13 @@ Draws a `string` (stored text) or an `int` (stored index) as a popup. Anything e
 Fixed list, or a parameterless method or property returning `string[]` (public or private, static or instance, including base types). An empty result falls back to the normal field. Dynamic options can be refreshed from the field context menu (**Refresh Options**).
 
 ```csharp
-[DropdownList("Easy", "Normal", "Hard")]
-public string difficulty;
-
 [DropdownList(typeof(LevelCatalog), nameof(LevelCatalog.GetIds))]
-public string levelId;
+[SerializeField] private int levelId;
+
+[DropdownList("Easy", "Normal", "Hard")]
+[SerializeField] private string difficulty;
 ```
+![Dropdown List](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/dropdown-list.png)
 
 ## Item names
 
@@ -35,26 +36,32 @@ Rename elements of a collection in the inspector. Put the attribute on the colle
 
 ```csharp
 [ItemNameFromField(nameof(Wave.name))]
-public Wave[] waves;
+[SerializeField] private Wave[] waves;
 
 [ItemNameFromField(nameof(Slot.id), prefix: "#")]
-public Slot[] slots;
+[SerializeField] private Slot[] slots;
 ```
+
+![ItemName from field](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/item-name-from-field.png)
 
 `ItemNameFromString` formats `{0}` as the element index. `startingIndex` is the number used for the first element (default `0`). A label without `{0}` keeps the normal element name and shows a warning on the first element.
 
 ```csharp
 [ItemNameFromString("Slot {0}", startingIndex: 1)]
-public int[] slots;
+[SerializeField] private int[] slots;
 ```
+
+![ItemName from string](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/item-name-from-string.png)
 
 ## LayerSelector
 
 `int` field as a Unity layer dropdown. Other types show a warning.
 
 ```csharp
-[LayerSelector] public int groundLayer;
+[SerializeField, LayerSelector] private int groundLayer;
 ```
+
+![Layer Selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/layer-selector.png)
 
 ## Other drawers
 
