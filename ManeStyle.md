@@ -7,11 +7,13 @@ using Mane.Unity;
 using UnityEngine;
 
 [ManeStyle]
-public class EnemyConfig : ScriptableObject
+public class TestComponent : MonoBehaviour
 {
-    public float health;
+    public string name;
 
     [Space]
+    public float health;
+
     [Header("Combat")]
     public float damage;
 
@@ -31,7 +33,9 @@ In a ManeStyle inspector:
 
 Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path.
 
-> **Screenshot:** `mane-style-inspector.png` — same component, default Unity inspector vs ManeStyle blocks. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/mane-style-inspector.png`.
+![ManeStyle blocks vs. Default Unity inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/manestyle-vs-default.png)
+
+At first glance it can look bulkier and take more space, but for a large component it is a lifesaver that adds a strict visual structure. For a small one, use fewer splitters and you still gain that visual consistency.
 
 ## Custom inspectors
 
@@ -62,6 +66,6 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. |
 | `FoldoutBlock` | Framed foldout with persisted state. |
 | `HeaderToggle` | Section checkbox that shows/hides content. |
-| `LimitedValueField` | Int field with custom labels for 0 / negative (used by Max TMPro Size). |
+| `LimitedValueField` | Int field with custom labels for 0 / negative. |
 
 `UIElementsTools.LoadUSS` / `LoadUXML` load assets next to a script type.
