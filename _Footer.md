@@ -1,0 +1,1 @@
+`openupm add com.manefunction.tools-unity`
