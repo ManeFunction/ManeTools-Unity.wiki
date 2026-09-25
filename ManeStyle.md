@@ -9,17 +9,17 @@ using UnityEngine;
 [ManeStyle]
 public class TestComponent : MonoBehaviour
 {
-    public string name;
+    [SerializeField] private string name;
 
     [Space]
-    public float health;
+    [SerializeField] private float health;
 
     [Header("Combat")]
-    public float damage;
+    [SerializeField] private float damage;
 
     [Foldout("Advanced")]
-    public float critChance;
-    public float critMultiplier;
+    [SerializeField] private float critChance;
+    [SerializeField] private float critMultiplier;
 }
 ```
 
