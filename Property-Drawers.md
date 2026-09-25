@@ -11,7 +11,7 @@ A property drawer **replaces** the field control. Unity allows one drawer per fi
 [SerializeField] private int groundLayer;
 ```
 
-Attributes below are in `Mane.Unity`. Type drawers (no attribute of your own) are linked at the bottom.
+The attributes below are in `Mane.Unity`. Type drawers, which do not use an attribute of your own, are linked at the bottom.
 
 ## DropdownList
 
@@ -44,6 +44,22 @@ Rename elements of a collection in the inspector. Put the attribute on the colle
 
 ![ItemName from field](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/item-name-from-field.png)
 
+If you do not want to expose the field as public for this, point the attribute at a const:
+
+```csharp
+[ItemNameFromField(Wave.PropertyName)]
+[SerializeField] private Wave[] waves;
+
+[Serializable]
+public class Wave
+{
+    [SerializeField] private int id;
+    [SerializeField] private string name;
+
+    public const string PropertyName = nameof(id);
+}
+```
+
 `ItemNameFromString` formats `{0}` as the element index. `startingIndex` is the number used for the first element (default `0`). A label without `{0}` keeps the normal element name and shows a warning on the first element.
 
 ```csharp
@@ -55,7 +71,7 @@ Rename elements of a collection in the inspector. Put the attribute on the colle
 
 ## LayerSelector
 
-`int` field as a Unity layer dropdown. Other types show a warning.
+Draws an `int` field as a Unity layer dropdown. Other types show a warning.
 
 ```csharp
 [SerializeField, LayerSelector] private int groundLayer;
