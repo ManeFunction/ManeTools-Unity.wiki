@@ -11,16 +11,10 @@ public class SeasonWindow : MonoBehaviour
 {
     [SerializeField] private SerializableDateTime _opens;
     [SerializeField] private SerializableDateTimeRange _active;
-
-    public void Use()
-    {
-        DateTime utc = _opens; // implicit
-        _opens = DateTime.UtcNow;
-
-        Debug.Log(_active); // "yyyy-MM-dd HH:mm – yyyy-MM-dd HH:mm"
-    }
 }
 ```
+
+![SerializableDateTime inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/date-time-inspector.png)
 
 ## SerializableDateTime
 
@@ -52,6 +46,4 @@ CalendarPopup.Show(DateTime.UtcNow, dt => Debug.Log(dt));
 CalendarPopup.ShowRange(range, updated => serializedObject.ApplyModifiedProperties());
 ```
 
-> **Screenshot:** `calendar-date.png` — single-date popup (grid + time sliders). Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/calendar-date.png`.
-
-> **Screenshot:** `calendar-range.png` — range mode with Start/End buttons and hover highlight. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/calendar-range.png`.
+![SerializableDateTime selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/date-time-calendar.png) ![SerializableDateTime range selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/date-time-range-calendar.png)
