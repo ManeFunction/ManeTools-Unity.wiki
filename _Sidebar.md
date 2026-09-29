@@ -7,7 +7,7 @@
 - [[Inspector Attributes]]
 - [[Serializable DateTime]]
 - [[Interface Serialization]]
-- [[Color Picker]]
+- [[Color Tools]]
 - [[Editor Tools]]
 - [[Singletons]]
 - [[Components]]

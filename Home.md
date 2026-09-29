@@ -8,7 +8,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Inspector Attributes]] — EditorButton (EasyButtons alternative)
 - [[Serializable DateTime]] — UTC date types and calendar popup
 - [[Interface Serialization]] — `SerializeInterface` vs `InterfaceOnly`
-- [[Color Picker]] — window, HSL/luma/hex, `Color` / `Color32` helpers
+- [[Color Tools]] — window, HSL/luma/hex, `Color` / `Color32` helpers
 - [[Editor Tools]] — overlay, freeze, screenshot, reference finders, hotkeys
 - [[Singletons]] — `UnitySingleton`, `ScriptableSingleton`, `MainThreadDispatcher`
 - [[Components]] — followers, state sync, state change detector

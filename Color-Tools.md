@@ -1,6 +1,12 @@
-# Color Picker
+# Color Tools
 
 Editor window **Window → Mane Tools → Color Picker** (`Ctrl/Cmd+Alt+C`), plus runtime `Color` / `Color32` helpers in `Mane.Unity`. Channels are grounded to HSL + luma so the picker and the extensions agree.
+
+From editor code: `ColorPicker.ShowWindow()`.
+
+![Color Picker screenshot](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/color-picker.png)
+
+---
 
 ```csharp
 using Mane.Unity;
@@ -20,8 +26,8 @@ c = c.SetA(.5f).Shift(-.1f);
 
 `Shift` clamps RGB. `SetR` / `SetG` / `SetB` / `SetA` / `SetRGB` return a copy (colors are structs).
 
-From editor code: `ColorPicker.ShowWindow()`.
+---
 
 Right-click a `Color` field in the inspector → **Copy as a C# code** (`new Color(...)`). The picker window also shows a copyable snippet.
 
-> **Screenshot:** `color-picker.png` — picker with RGBA, hex, HSL, luma, and C# snippet. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/color-picker.png`.
+![Copy Color](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/copy-color.png)
