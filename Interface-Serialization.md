@@ -1,37 +1,65 @@
 # Interface Serialization
 
-Two different jobs:
+The package has two different attributes for interface serialization. Both are [[Property Drawers]].
 
-| Attribute | Field | What you get |
-| --- | --- | --- |
-| `[SerializeInterface]` | `[SerializeReference]` interface or base class | Type picker, then nested instance fields |
-| `[InterfaceOnly(typeof(IFoo))]` | `[SerializeField]` `UnityEngine.Object` (usually `MonoBehaviour`) | Object field that must implement the interface |
+## SerializeInterface
+
+To serialize **data** structures (plain C# types), use `[SerializeInterface]` with `[SerializeReference]` on an interface or a base class. The two attributes work only together. This provides a type picker, then the nested instance fields.
+
+Concrete classes can be nested in the component. The field type can be a base class or an interface. Mark each concrete class `[Serializable]`; that attribute is not inherited. A nested class has no public parameterless constructor. The drawer calls the generated constructor. It passes the inspected component when that component is the outer type, and `null` otherwise.
 
 ```csharp
 using Mane.Unity;
 using UnityEngine;
 
-public interface IWeapon
+public class Lodout : MonoBehaviour
 {
-    void Fire();
-}
+    [Serializable]
+    public class BaseWeapon
+    {
+        public int Damage;
+    }
 
-public class Loadout : MonoBehaviour
-{
+    public interface IWeapon { }
+
+    [Serializable]
+    public class Bow : BaseWeapon, IWeapon
+    {
+        public int Range;
+    }
+
+    [Serializable]
+    public class Sword : BaseWeapon, IWeapon
+    {
+        public int Speed;
+    }
+
     [SerializeReference, SerializeInterface]
-    private IWeapon _equipped;
+    private IWeapon _weapon;
 
-    [SerializeField, InterfaceOnly(typeof(IDamageable))]
-    private MonoBehaviour _target;
+    [SerializeReference, SerializeInterface]
+    private BaseWeapon _equipped;
 }
 ```
 
-`SerializeInterface` is for **data** (plain C# types on `SerializeReference`). `InterfaceOnly` is for **scene/prefab references**.
+![SerializeInterface example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/serialize-interface.png)
 
-Both are [[Property Drawers]]. Only one drawer can own a field; [[Decorators]] can still wrap it.
+## InterfaceOnly
 
-Wrong field type (for example `InterfaceOnly` on an int) draws a warning instead of a broken control.
+`[InterfaceOnly(typeof(IFoo))]` on a `[SerializeField]` `UnityEngine.Object` (usually a `MonoBehaviour`) requires the assigned object to implement the interface. This is for **scene/prefab references**. The field type can be `MonoBehaviour` or a specific behaviour.
 
-> **Screenshot:** `serialize-interface.png` — SerializeReference field with the type dropdown open. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/serialize-interface.png`.
+```csharp
+using Mane.Unity;
+using UnityEngine;
 
-> **Screenshot:** `interface-only.png` — Object field plus the “must implement interface” warning. Host at `https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/interface-only.png`.
+public class TestComponent : MonoBehaviour
+{
+    [SerializeField, InterfaceOnly(typeof(IDamageable))]
+    private MonoBehaviour _source;
+    
+    [SerializeField, InterfaceOnly(typeof(IDamageable))]
+    private EnemyBehaviour _target;
+}
+```
+
+![InterfaceOnly example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/interface-only.png)
