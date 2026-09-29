@@ -1,5 +1,3 @@
-# ManeStyle
-
 `[ManeStyle]` switches the default inspector to Mane layout: framed blocks, a fixed label column, and foldout groups. Put it on a `MonoBehaviour`, a `ScriptableObject`, or a custom inspector type. All `ManeEditor` subclasses inherit it.
 
 ```csharp

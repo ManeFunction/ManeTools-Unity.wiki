@@ -1,5 +1,3 @@
-# Serializable DateTime
-
 UTC `DateTime` stored as a round-trip ISO 8601 string, plus a start–end range. Inspector fields get a text row and a calendar popup. Those inspectors are [[Property Drawers]], so they own the field; [[Decorators]] can still wrap it.
 
 ```csharp

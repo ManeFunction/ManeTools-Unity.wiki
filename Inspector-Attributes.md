@@ -1,5 +1,3 @@
-# Inspector Attributes
-
 ## EditorButton
 
 `EditorButton` marks a **parameterless** method, and the default inspector (and the ManeStyle wrapper) appends a button. The label is the method name when you omit one. You can pass your own name as the attribute parameter. Methods with parameters are skipped.

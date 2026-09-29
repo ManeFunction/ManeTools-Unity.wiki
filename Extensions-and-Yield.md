@@ -1,5 +1,3 @@
-# Extensions and Yield
-
 Runtime helpers in `Mane.Unity`. None of these have unique inspector UI.
 
 ## GameObject / Component / Object

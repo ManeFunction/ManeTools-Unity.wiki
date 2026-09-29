@@ -1,5 +1,3 @@
-# Animator
-
 Namespace `Mane.Unity.Animator`. State machine behaviours use [[ManeStyle]] inspectors.
 
 ## AnimatorRandomizer

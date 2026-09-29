@@ -1,5 +1,3 @@
-# Interface Serialization
-
 The package has two different attributes for interface serialization. Both are [[Property Drawers]].
 
 ## SerializeInterface

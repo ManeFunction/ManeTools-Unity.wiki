@@ -1,5 +1,3 @@
-# Singletons
-
 Three Unity-side singletons, plus the engine-free [ManeSingleton](https://github.com/ManeFunction/ManeTools-dotNET/wiki/ManeSingleton) in ManeTools-dotNET.
 
 | Type | Backing | When to use |

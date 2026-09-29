@@ -1,5 +1,3 @@
-# Editor Tools
-
 Menus, overlay, and editor-only helpers. Most of this has no runtime types.
 
 ## Scene View overlay

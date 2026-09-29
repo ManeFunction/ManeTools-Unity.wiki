@@ -1,5 +1,3 @@
-# Property Drawers
-
 A property drawer **replaces** the field control. Unity allows one drawer per field. A second drawer attribute on that same field is ignored, so `DropdownList` and `LayerSelector` cannot share a field.
 
 [[Decorators]] still work on that field. They draw around the drawer instead of competing with it:

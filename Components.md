@@ -1,5 +1,3 @@
-# Components
-
 Scene components under **Add Component → Mane Tools**.
 
 ## Position followers

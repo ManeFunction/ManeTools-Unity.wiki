@@ -1,5 +1,3 @@
-# Random and History
-
 Unity-backed `IRandom` and sampling helpers. Domain `ManeRandom`, `GlobalRandom`, and dice live in the [dotNET wiki](https://github.com/ManeFunction/ManeTools-dotNET/wiki/Random).
 
 `GlobalRandom.SetInstance(new UnityRandom(seed))` installs this generator as the shared source.

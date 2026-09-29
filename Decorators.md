@@ -1,5 +1,3 @@
-# Decorators
-
 A decorator draws **around** a field. It does not replace the control. Unity runs every `DecoratorDrawer` on the field, so you can stack them on top of one [[Property Drawers|property drawer]].
 
 That is the useful part. One field can carry a message, a prefix, a postfix, a read-only lock, and an availability rule at the same time, and still use `DropdownList` or `LayerSelector` for the value itself. You can extend this combination yourself.
