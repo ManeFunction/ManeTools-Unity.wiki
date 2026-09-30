@@ -10,13 +10,13 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Interface Serialization]] — `SerializeInterface` vs `InterfaceOnly`
 - [[Color Tools]] — window, HSL/luma/hex, `Color` / `Color32` helpers
 - [[Editor Tools]] — overlay, freeze, screenshot, reference finders, hotkeys
-- [[Singletons]] — `UnitySingleton`, `ScriptableSingleton`, `MainThreadDispatcher`
+- [[Singletons]] — `UnitySingleton` and `ScriptableSingleton`
 - [[Components]] — followers, state sync, state change detector
 - [[Animator]] — randomizer, parameter reset, animation events
 - [[Random]] — `UnityRandom`, points, colors, and directions
 - [[HistoryCache]] — `Vector2HistoryCache` and `Vector3HistoryCache`
-- [[Extensions]] — GameObject, Transform, Rect, Vector, scene, and coroutine helpers
-- [[Yield and Async]] — wait-until and wait-while instructions
+- [[Extensions]] — GameObject, Transform, Rect, Vectors, and Scene helpers
+- [[Yield and Async]] — Yield instructions, `MainThreadDispatcher` and Extensions
 
 ## About UI Toolkit
 
