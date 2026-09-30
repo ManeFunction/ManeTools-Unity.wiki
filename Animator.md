@@ -16,7 +16,7 @@ On state enter, resets a bool / int / float parameter to default value (false / 
 
 Typical use: "one shot" animations, that can be fired once by trigger. The reset value is not configurable.
 
-![AnimatorRandomazer example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/animator-parameter-resetter.png)
+![AnimatorParameterResetter example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/animator-parameter-resetter.png)
 
 ## AnimationEventInvoker
 
