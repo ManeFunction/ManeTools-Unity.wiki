@@ -12,7 +12,7 @@ If you have conditional cases, move them to the top. The condition list is check
 
 ## AnimatorParameterResetter
 
-On state enter, this resets a bool, int, or float parameter to its default value (false, 0, or 0).
+On state enter, this resets a bool, int, or float parameter to its default value (false or 0).
 
 Typical use: one-shot animations that can be fired once by a trigger. The reset value is not configurable.
 
