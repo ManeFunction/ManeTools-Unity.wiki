@@ -1,4 +1,4 @@
-Unity-backed `IRandom` and sampling helpers. Domain `ManeRandom`, `GlobalRandom`, and dice live in the [dotNET wiki](https://github.com/ManeFunction/ManeTools-dotNET/wiki/Random).
+Unity-backed `IRandom` and sampling helpers. Domain `ManeRandom`, `GlobalRandom`, and dice live in the [ManeTools-dotNET wiki](https://github.com/ManeFunction/ManeTools-dotNET/wiki/Random).
 
 `GlobalRandom.SetInstance(new UnityRandom(seed))` installs this generator as the shared source.
 
@@ -28,14 +28,4 @@ Vector3 q = RandomPoint.OnVector3D(a, b, rng); // t in [0, 1), end excluded
 
 Vector2 dir2 = RandomDirection.OnCircle(rng);
 Vector3 dir3 = RandomDirection.OnSphere(rng);
-```
-
-## Vector history
-
-`Vector2HistoryCache` / `Vector3HistoryCache` extend `HistoryCache<T>` from dotNET. `GetAverage()` is the vector mean. Empty → zero. Overlapping `Append`, `Clear`, and `GetAverage` calls on one cache are serialized by the base class.
-
-```csharp
-Vector3HistoryCache trail = new(30);
-trail.Append(transform.position);
-Vector3 smooth = trail.GetAverage();
 ```

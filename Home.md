@@ -13,7 +13,8 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Singletons]] — `UnitySingleton`, `ScriptableSingleton`, `MainThreadDispatcher`
 - [[Components]] — followers, state sync, state change detector
 - [[Animator]] — randomizer, parameter reset, animation events
-- [[Random and History]] — `UnityRandom`, points/colors/directions, vector caches
+- [[Random]] — `UnityRandom`, points, colors, and directions
+- [[HistoryCache]] — `Vector2HistoryCache` and `Vector3HistoryCache`
 - [[Extensions]] — GameObject, Transform, Rect, Vector, scene, and coroutine helpers
 - [[Yield Instructions]] — wait-until and wait-while instructions
 
