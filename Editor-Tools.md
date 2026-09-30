@@ -31,7 +31,6 @@ Results go to the Console.
 | Action | Where |
 | --- | --- |
 | Color Picker | **Window → Mane Tools → Color Picker** (`Ctrl/Cmd+Alt+C`) |
-| Enable / disable selected GameObject | **Edit**, hotkey **F6** (F4 is Search) |
 | Clear Console | **Edit**, **F8** |
 | Unload scene / Remove scene / Reopen scene | **File** (`Ctrl/Cmd+W`, `Ctrl/Cmd+Shift+W`, `Ctrl/Cmd+T`) |
 | Bake RectTransform to anchors | RectTransform context menu |
