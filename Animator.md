@@ -12,7 +12,11 @@ If you have conditional cases move them at the top. Conditions list is a real ch
 
 ## AnimatorParameterResetter
 
-On state enter, resets a bool / int / float parameter to **false / 0 / 0**. Typical use: "one shot" animations, that can be fired once by trigger. The reset value is not configurable.
+On state enter, resets a bool / int / float parameter to default value (false / 0 / 0).
+
+Typical use: "one shot" animations, that can be fired once by trigger. The reset value is not configurable.
+
+![AnimatorRandomazer example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/animator-parameter-resetter.png)
 
 ## AnimationEventInvoker
 
