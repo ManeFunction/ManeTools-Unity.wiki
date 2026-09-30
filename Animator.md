@@ -14,7 +14,7 @@ If you have conditional cases move them at the top. Conditions list is a real ch
 
 On state enter, resets a bool / int / float parameter to **false / 0 / 0**. Typical use: "one shot" animations, that can be fired once by trigger. The reset value is not configurable.
 
-## Animation events
+## AnimationEventInvoker
 
 Put `AnimationEventInvoker` on the same object as the Animator. In the clip, add an event that calls public **`InvokeEvent`**. Assign listeners on the component
 
@@ -28,6 +28,7 @@ animationEventInvoker.AnimationEventInvoked += PlayFootstep;
 
 Can be useful if your code controller is on the different GameObject, and you need just a tiny proxy to catch events and send them forward.
 
+## AnimationEventParticleSystemInvoker
 
 `AnimationEventParticleSystemInvoker` does the same with event name **`InvokeParticleSystem`** and plays an assigned `ParticleSystem`.
 
