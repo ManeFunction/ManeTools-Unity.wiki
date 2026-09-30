@@ -16,7 +16,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Random]] — `UnityRandom`, points, colors, and directions
 - [[HistoryCache]] — `Vector2HistoryCache` and `Vector3HistoryCache`
 - [[Extensions]] — GameObject, Transform, Rect, Vector, scene, and coroutine helpers
-- [[Yield Instructions]] — wait-until and wait-while instructions
+- [[Yield and Async]] — wait-until and wait-while instructions
 
 ## About UI Toolkit
 

@@ -1,6 +1,4 @@
-Runtime helpers in `Mane.Unity`. Vector helpers return a new value, so assign the result.
-
-Wait instructions are on [[Yield Instructions]].
+Runtime helpers in `Mane.Unity`.
 
 ## GameObject / Component
 
@@ -140,6 +138,7 @@ Rect aroundPivot = rect.ScaleSizeBy(1.5f, pivot);
 
 ## Vectors
 
+Vector helpers return a new value, so assign the result.
 `SetX`, `SetY`, `Translate`, `FlipX`, and `FlipY` exist on `Vector2` and `Vector3`. `SetZ` and `FlipZ` are `Vector3` only.
 
 ### SetX
@@ -335,36 +334,4 @@ First `T` under the scene's root objects. Active objects are searched first. Ina
 
 ```csharp
 Player player = scene.GetRootComponent<Player>();
-```
-
-### ToCoroutine
-
-Yields once per frame until `task.IsCompleted`, then calls `(true, task.Result)`. A null callback is ignored. A faulted or canceled task is already completed, so this still reads `Result` and that read throws.
-
-```csharp
-StartCoroutine(task.ToCoroutine((ok, value) => { /* ... */ }));
-```
-
-### Delayed
-
-Runs the action after `delay` seconds of scaled time (`WaitForSeconds`). A null action returns null. `delay <= 0` invokes the action immediately and returns null.
-
-```csharp
-this.Delayed(() => Fire(), .25f);
-```
-
-### DelayedFrames
-
-Same as `Delayed`, counted in frames (`yield return null` once per frame). A null action returns null. `frames <= 0` invokes immediately and returns null.
-
-```csharp
-this.DelayedFrames(() => Fire(), 2);
-```
-
-### TryKillCoroutine
-
-Stops the coroutine and sets the reference to null. Returns false when the coroutine is already null or the behaviour is destroyed.
-
-```csharp
-this.TryKillCoroutine(ref _loop);
 ```
