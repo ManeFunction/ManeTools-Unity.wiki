@@ -14,7 +14,8 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Components]] — followers, state sync, state change detector
 - [[Animator]] — randomizer, parameter reset, animation events
 - [[Random and History]] — `UnityRandom`, points/colors/directions, vector caches
-- [[Extensions and Yield]] — GameObject/Transform/Vector helpers and wait instructions
+- [[Extensions]] — GameObject, Transform, Rect, Vector, scene, and coroutine helpers
+- [[Yield Instructions]] — wait-until and wait-while instructions
 
 ## About UI Toolkit
 
