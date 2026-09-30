@@ -2,7 +2,7 @@ Runtime helpers in `Mane.Unity`. Vector helpers return a new value, so assign th
 
 Wait instructions are on [[Yield Instructions]].
 
-## GameObject / Component / Object
+## GameObject / Component
 
 ### GetOrAddComponent
 
