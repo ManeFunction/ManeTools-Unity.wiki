@@ -64,6 +64,7 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. |
 | `FoldoutBlock` | Framed foldout with persisted state. |
 | `HeaderToggle` | Section checkbox that shows/hides content. |
-| `LimitedValueField` | Int field with custom labels for 0 / negative. |
+| `LimitedIntField` | Int field with custom labels for 0 / negative. |
+| `LimitedFloatField` | Same as `LimitedIntField`, but decimal. |
 
 `UIElementsTools.LoadUSS` / `LoadUXML` load assets next to a script type.
