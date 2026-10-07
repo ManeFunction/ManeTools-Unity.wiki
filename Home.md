@@ -9,7 +9,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Serializable DateTime]] — UTC date types and calendar popup
 - [[Interface Serialization]] — `SerializeInterface` vs `InterfaceOnly`
 - [[Color Tools]] — window, HSL/luma/hex, `Color` / `Color32` helpers
-- [[Editor Tools]] — overlay, freeze, screenshot, reference finders, hotkeys
+- [[Editor Tools]] — overlay, freeze, screenshot, reference finders, script templates, hotkeys
 - [[Singletons]] — `UnitySingleton` and `ScriptableSingleton`
 - [[Components]] — followers, state sync, state change detector
 - [[Animator]] — randomizer, parameter reset, animation events

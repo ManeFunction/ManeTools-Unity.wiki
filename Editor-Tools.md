@@ -44,6 +44,15 @@ An empty or invalid path falls back to the desktop. The Console logs the written
 
 Results go to the Console. Click each log entry to highlight the related GameObject (if possible).
 
+## Script templates
+
+**Create → Scripting → MonoBehaviour Script** follows Unity's script menu: the Project window asks for a name, and the class name and root namespace come from that name and the assembly definition.
+
+The class body is empty. Unity's item normally inserts `Start` and `Update`; this package replaces it with the empty template.
+**Add Component → New Script** still uses Unity's installed template, so that path still includes `Start` and `Update`.
+
+uGUI related component menus **UIBehaviour** and **ManeUIBehaviour** can be added with [Mane Tools for Unity UI](https://github.com/ManeFunction/ManeTools-UnityUI/wiki/Editor-Tools).
+
 ## Other features
 
 `EditorDebug.Log` / `LogWarning` / `LogError` compile away outside the Editor, so shared runtime code can log without player spam.
