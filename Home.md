@@ -13,6 +13,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Singletons]] — `UnitySingleton` and `ScriptableSingleton`
 - [[Components]] — followers, state sync, state change detector
 - [[Animator]] — randomizer, parameter reset, animation events
+- [[Easing]] — unit `AnimationCurve` presets (`SinIn`, `ExpoOut`, bounce, elastic, …)
 - [[Random]] — `UnityRandom`, points, colors, and directions
 - [[HistoryCache]] — `Vector2HistoryCache` and `Vector3HistoryCache`
 - [[Extensions]] — GameObject, Transform, Rect, Vectors, and Scene helpers
