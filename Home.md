@@ -12,6 +12,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Editor Tools]] — overlay, freeze, screenshot, reference finders, script templates, hotkeys
 - [[Singletons]] — `UnitySingleton` and `ScriptableSingleton`
 - [[Components]] — followers, state sync, state change detector
+- [[ParticleSystemUIScaler]] — scales a particle emitter size and count by a `RectTransform` size
 - [[Animator]] — randomizer, parameter reset, animation events
 - [[Easing]] — unit `AnimationCurve` presets (`SinIn`, `ExpoOut`, bounce, elastic, …)
 - [[Random]] — `UnityRandom`, points, colors, and directions
