@@ -1,7 +1,7 @@
 Static library of the most common easing equasions in a form of standard `AnimationCurve` for wide compatibility.
 
 ![Easing visualization](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing.gif)
-> [> Better Quality Video <](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing.mp4)
+> Better Quality Video: [download](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing.mp4)
 
 ```csharp
 float weight = Easing.SinOut.Evaluate(t);
