@@ -19,12 +19,15 @@ public class SeasonWindow : MonoBehaviour
 - Stored UTC. Invalid strings read as `DateTime.UtcNow`.
 - Unspecified `DateTimeKind` is treated as UTC. Local is converted with `ToUniversalTime`.
 - `Normalize` drops seconds and smaller units.
-- Display format `yyyy-MM-dd HH:mm`; date-only `yyyy-MM-dd`.
+- Display format `yyyy-MM-dd HH:mm` (`DateTimeFormat`); date-only `yyyy-MM-dd` (`DateFormat`). Both use the invariant culture. `ToString()` returns the display format.
 
 ```csharp
 DateTime utc = SerializableDateTime.ToUtc(local);
 string iso = SerializableDateTime.FormatRoundTrip(utc);
 SerializableDateTime.TryParse(iso, out DateTime parsed);
+
+string display = SerializableDateTime.FormatDisplay(utc); // 2026-10-09 14:30
+string date = SerializableDateTime.FormatDate(utc);       // 2026-10-09
 ```
 
 ## SerializableDateTimeRange
