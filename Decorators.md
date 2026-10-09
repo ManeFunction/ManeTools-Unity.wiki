@@ -44,11 +44,29 @@ The field is drawn disabled. Editing is blocked, but you can copy the value.
 
 ![ReadOnly example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/read-only.png)
 
+## Label
+
+Shows a custom name in the inspector. The field keeps its C# name and its serialized data.
+
+On a list or array it replaces the **collection title**, not the element names. Works in UI Toolkit inspectors, including the default one. It combines with the other decorators and with property drawers. With `Prefix` / `Postfix` the result is `prefix + Label + postfix`. An empty text is ignored.
+
+```csharp
+[Label("Spawn Delay"), Postfix("(s.)")]
+[SerializeField] private float d;
+
+[Label("Price List")]
+[SerializeField] private int[] prices;
+```
+
 ## Prefix / Postfix
 
 Text immediately before or after the value. Use both on the same field.
 
-On a list or array they rewrite the **collection title** (`prefix + label + postfix`). They do not stamp each element.
+On a list or array they rewrite the **collection title** (`prefix + label + postfix`, where `label` is the field name or the `Label` text). They do not stamp each element.
+
+On `MinMaxInt`, `MinMaxFloat` and `MinMaxDouble` the text is repeated around both inputs: the prefix goes right before the Min and the Max value, the postfix right after each of them.
+
+On a single `ParticleSystem.MinMaxCurve` field they are ignored, so the field keeps its custom layout. On a `MinMaxCurve` list they extend the title like on any other collection.
 
 ```csharp
 [Prefix("in "), Postfix(" (s.)")]
