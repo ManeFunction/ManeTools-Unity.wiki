@@ -27,6 +27,7 @@ In a ManeStyle inspector:
 
 - `Space` starts a new visual block.
 - `Header("Title")` starts a new block and adds a section title.
+- `NonBreakingSpace` adds the same gap as `Space` but does **not** split: the fields stay in the current block.
 - `Foldout("Title")` starts a `FoldoutBlock` (persisted in EditorPrefs). Fields stay in that foldout until the next `Space` / `Header` / `Foldout`.
 
 Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path.

@@ -58,6 +58,24 @@ On a list or array it replaces the **collection title**, not the element names. 
 [SerializeField] private int[] prices;
 ```
 
+## NonBreakingSpace
+
+Vertical spacing before the field, `Space` that does not split a [[ManeStyle]] block. In the default inspector it looks the same as `Space` (8 px by default, or pass a height). In a `[ManeStyle]` inspector `Space` starts a new framed block, while `NonBreakingSpace` only adds the gap, so the fields stay in one block.
+
+```csharp
+[ManeStyle]
+public class TestComponent : MonoBehaviour
+{
+    [SerializeField] private float health;
+
+    [NonBreakingSpace]
+    [SerializeField] private float armor;
+
+    [NonBreakingSpace(16)]
+    [SerializeField] private float speed;
+}
+```
+
 ## Prefix / Postfix
 
 Text immediately before or after the value. Use both on the same field.
