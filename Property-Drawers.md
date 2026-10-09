@@ -1,4 +1,4 @@
-A property drawer **replaces** the field control. Unity allows one drawer per field. A second drawer attribute on that same field is ignored, so `DropdownList` and `LayerSelector` cannot share a field.
+A property drawer **replaces** the field control. Unity allows one drawer per field. A second drawer attribute on that same field is ignored, so `DropdownList`, `LayerSelector` and `LimitedField` cannot share a field.
 
 [[Decorators]] still work on that field. They draw around the drawer instead of competing with it:
 
@@ -76,6 +76,25 @@ Draws an `int` field as a Unity layer dropdown. Other types show a warning.
 ```
 
 ![Layer Selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/layer-selector.png)
+
+## LimitedField
+
+Draws a plain `int` or `float` field with `LimitedIntField` / `LimitedFloatField`. Other types, including `double` and `long`, show a warning.
+
+Negative values are clamped to `0`. With `allowNegatives` the only negative value is `-1` (anything below becomes `-1`). The first argument is the text shown instead of `0`, and `negativeLabel` is the text shown instead of `-1` (it needs `allowNegatives`). An empty text shows the number. You can type the label text into the field to set that value.
+
+On a collection it applies to every element. It combines with `Label` and `Prefix` / `Postfix`.
+
+```csharp
+[SerializeField, LimitedField("Unlimited")]
+private int maxCount;  // only positives (zero as special state)
+
+[SerializeField, LimitedField(allowNegatives: true, negativeLabel: "Default")]
+private int count; // only positives, zero included (-1 as a special state)
+
+[SerializeField, LimitedField("Instant", allowNegatives: true, negativeLabel: "Default")]
+private float delay = -1f; // -1 and zero as 2 different separate special states
+```
 
 ## Other drawers
 
