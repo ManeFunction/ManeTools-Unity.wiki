@@ -30,7 +30,7 @@ Must exist before you call `RunOnMainThread` (place it in a scene, or touch `Ins
 
 ### ToCoroutine
 
-Yields once per frame until `task.IsCompleted`, then calls `(true, task.Result)`. A null callback is ignored. A faulted or canceled task is already completed, so this still reads `Result` and that read throws.
+Yields once per frame until `task.IsCompleted`, then calls `(true, task.Result)`, or `(false, default)` if the task faulted or was canceled. A null callback is ignored.
 
 ```csharp
 StartCoroutine(task.ToCoroutine((ok, value) => { /* ... */ }));
