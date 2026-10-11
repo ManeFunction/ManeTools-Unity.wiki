@@ -22,7 +22,7 @@ public class AudioHub : UnitySingleton<AudioHub>
 AudioHub.Instance.Play(clip);
 ```
 
-A second instance in `Awake` throws if another is already registered. Destroyed Unity objects count as not ready.
+A second instance destroys its GameObject in `Awake` when another is already registered, for example when the scene that holds the singleton is loaded again. If you override `Awake`, call `base.Awake()` first and return when `Instance != this`. Destroyed Unity objects count as not ready.
 
 ## ScriptableSingleton
 
