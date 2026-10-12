@@ -104,3 +104,4 @@ These replace the field too, so the one-drawer rule applies. Each has its own pa
 - [[Serializable DateTime]] — `SerializableDateTime` and `SerializableDateTimeRange`, with the calendar popup
 - [MinMax](https://github.com/ManeFunction/ManeTools-dotNET/wiki/MinMax) — `MinMaxInt`, `MinMaxFloat`, `MinMaxDouble` as one min/max row. The drawer swaps the endpoints if you invert them.
 - `ParticleSystem.MinMaxCurve` – custom `ManeStyle` drawer, used in [[Particle System UI Scaler]]
+- [[Easing]] — `EasingCurve` on an `AnimationCurve`: a dropdown of the easing presets, with the curve field for `Custom`

@@ -14,7 +14,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 - [[Components]] — followers, state sync, state change detector
 - [[ParticleSystemUIScaler]] — scales a particle emitter size and count by a `RectTransform` size
 - [[Animator]] — randomizer, parameter reset, animation events
-- [[Easing]] — unit `AnimationCurve` presets (`SinIn`, `ExpoOut`, bounce, elastic, …)
+- [[Easing]] — unit `AnimationCurve` presets (`SinIn`, `ExpoOut`, bounce, elastic, …) and the `EasingCurve` inspector dropdown
 - [[Random]] — `UnityRandom`, points, colors, and directions
 - [[HistoryCache]] — `Vector2HistoryCache` and `Vector3HistoryCache`
 - [[Extensions]] — GameObject, Transform, Rect, Vectors, and Scene helpers
