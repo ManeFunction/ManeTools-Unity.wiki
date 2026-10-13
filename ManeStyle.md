@@ -67,5 +67,25 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | `HeaderToggle` | Section checkbox that shows/hides content. |
 | `LimitedIntField` | Int field with custom labels for 0 / negative. |
 | `LimitedFloatField` | Same as `LimitedIntField`, but decimal. |
+| `ChildFields.CreateRow(field, last)` | Row for a field that belongs to a parent field (see below). |
 
 `UIElementsTools.LoadUSS` / `LoadUXML` load assets next to a script type.
+
+## Child fields
+
+A field that belongs to the field above it, like the curve under an `EasingCurve` dropdown or the fields of a `SerializeInterface` instance, is drawn as a **child field**: a branch mark in a fixed 15px slot, then the field. `ChildFields` gives these the same layout everywhere.
+
+![ChildFields example](Images/child-fields.png)
+
+Wrap each child with `ChildFields.CreateRow(field, last)` and add the returned row where the child should go. The row attaches its own stylesheet, so nothing else is needed.
+
+```csharp
+VisualElement parent = new();
+parent.Add(ChildFields.CreateRow(new PropertyField(first), last: false)); // ├
+parent.Add(ChildFields.CreateRow(new PropertyField(second), last: true));  // └
+```
+
+- `last: false` draws `├` (`ChildFields.MiddleMark`) and `last: true` draws `└` (`ChildFields.LastMark`). A single child is always `last`.
+- The mark is outside the layout flow, so a row is exactly as tall as its field and spacing matches standard fields.
+- A wrapped `PropertyField` drops its own left margin, so labels of every child start at the same x. Inside a ManeStyle inspector, its input also sits 6px further right than a standard input.
+- USS classes, if you need to style them: `mie-child-row`, `mie-child-branch`, `mie-child-content`.
