@@ -4,11 +4,11 @@ Menus, overlay, and editor-only helpers.
 
 `Mane Tools` overlay on the Scene View toolbar.
 
-![Overlay screenshot](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/overlay-menu.png)
+![Overlay screenshot](Images/overlay-menu.png)
 
 Includes **Children Transform Freeze**: while enabled, moving a parent keeps active children in world space.
 
-![Mane Tools overlay](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/mane-tools-overlay.png)
+![Mane Tools overlay](Images/mane-tools-overlay.png)
 
 ## Bake RectTransform to anchors
 

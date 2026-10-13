@@ -32,7 +32,7 @@ In a ManeStyle inspector:
 
 Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path.
 
-![ManeStyle blocks vs. Default Unity inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/manestyle-vs-default.png)
+![ManeStyle blocks vs. Default Unity inspector](Images/manestyle-vs-default.png)
 
 At first glance it can look bulkier and take more space, but for a large component it is a lifesaver that adds a strict visual structure. For a small one, use fewer splitters and you still gain that visual consistency.
 

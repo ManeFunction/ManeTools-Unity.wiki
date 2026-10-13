@@ -24,7 +24,7 @@ Fixed list, or a parameterless method or property returning `string[]` (public o
 [DropdownList("Easy", "Normal", "Hard")]
 [SerializeField] private string difficulty;
 ```
-![Dropdown List](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/dropdown-list.png)
+![Dropdown List](Images/dropdown-list.png)
 
 ## Item names
 
@@ -40,7 +40,7 @@ Rename elements of a collection in the inspector. Put the attribute on the colle
 [SerializeField] private Slot[] slots;
 ```
 
-![ItemName from field](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/item-name-from-field.png)
+![ItemName from field](Images/item-name-from-field.png)
 
 If you do not want to expose the field as public for this, point the attribute at a const:
 
@@ -65,7 +65,7 @@ public class Wave
 [SerializeField] private int[] slots;
 ```
 
-![ItemName from string](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/item-name-from-string.png)
+![ItemName from string](Images/item-name-from-string.png)
 
 ## LayerSelector
 
@@ -75,7 +75,7 @@ Draws an `int` field as a Unity layer dropdown. Other types show a warning.
 [SerializeField, LayerSelector] private int groundLayer;
 ```
 
-![Layer Selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/layer-selector.png)
+![Layer Selector](Images/layer-selector.png)
 
 ## LimitedField
 

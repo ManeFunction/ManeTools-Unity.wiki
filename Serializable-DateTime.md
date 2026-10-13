@@ -12,7 +12,7 @@ public class SeasonWindow : MonoBehaviour
 }
 ```
 
-![SerializableDateTime inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/date-time-inspector.png)
+![SerializableDateTime inspector](Images/date-time-inspector.png)
 
 ## SerializableDateTime
 
@@ -47,4 +47,4 @@ CalendarPopup.Show(DateTime.UtcNow, dt => Debug.Log(dt));
 CalendarPopup.ShowRange(range, updated => serializedObject.ApplyModifiedProperties());
 ```
 
-![SerializableDateTime selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/date-time-selector.png) ![SerializableDateTime range selector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/date-time-range-selector.png)
+![SerializableDateTime selector](Images/date-time-selector.png) ![SerializableDateTime range selector](Images/date-time-range-selector.png)

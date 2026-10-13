@@ -40,7 +40,7 @@ public class Lodout : MonoBehaviour
 }
 ```
 
-![SerializeInterface example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/serialize-interface.png)
+![SerializeInterface example](Images/serialize-interface.png)
 
 ## InterfaceOnly
 
@@ -60,4 +60,4 @@ public class TestComponent : MonoBehaviour
 }
 ```
 
-![InterfaceOnly example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/interface-only.png)
+![InterfaceOnly example](Images/interface-only.png)

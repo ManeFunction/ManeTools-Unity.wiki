@@ -13,7 +13,7 @@ While `_featureEnabled` is false, the field stays editable. Turn it on and the f
 
 All of these attributes are in `Mane.Unity`. They work with or without [[ManeStyle]].
 
-![InfoBox and Postfix on the same component](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/property-decorators.png)
+![InfoBox and Postfix on the same component](Images/property-decorators.png)
 
 ## InfoBox
 
@@ -32,7 +32,7 @@ On a collection the box belongs to the collection, not to each element.
 private bool IsAssigned => prefab != null;
 ```
 
-![InfoBox example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/info-box.png)
+![InfoBox example](Images/info-box.png)
 
 ## ReadOnly
 
@@ -42,7 +42,7 @@ The field is drawn disabled. Editing is blocked, but you can copy the value.
 [SerializeField, ReadOnly] private float computedHealth;
 ```
 
-![ReadOnly example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/read-only.png)
+![ReadOnly example](Images/read-only.png)
 
 ## Label
 
@@ -94,7 +94,7 @@ On a single `ParticleSystem.MinMaxCurve` field they are ignored, so the field ke
 [SerializeField] private int[] prices;
 ```
 
-![Prefix / Postfix example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/prefix-postfix.png)
+![Prefix / Postfix example](Images/prefix-postfix.png)
 
 ## AvailableIf
 

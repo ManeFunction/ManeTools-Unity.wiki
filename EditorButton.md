@@ -1,6 +1,6 @@
 `EditorButton` marks a **parameterless** method, and the default inspector (and the ManeStyle wrapper) appends a button. The label is the method name when you omit one. You can pass your own name as the attribute parameter. Methods with parameters are skipped.
 
-![Editor Buttons](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/editor-buttons.png)
+![Editor Buttons](Images/editor-buttons.png)
 
 By default the buttons are drawn at the end of the inspector. Pass the text of a `Header` or `Foldout` as the second parameter, `block`, to draw the button after the last field of that block instead. Inside a foldout it hides with the content; pass `hideWithFoldout: false` to keep it at the bottom of the foldout while it is collapsed. A block ends where the next `Header`, `Space`, or `Foldout` starts. If no field opens a block with that text, the button goes to the end of the inspector and a warning is logged. A `const string` keeps the attribute and the button in sync.
 
@@ -26,5 +26,5 @@ private void Spawn() { /* ... */ }
 private void Clear() { /* ... */ }
 ```
 
-![Editor Buttons (block)](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/editor-buttons-block.png)
-![Editor Buttons (folded)](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/editor-buttons-folded.png)
+![Editor Buttons (block)](Images/editor-buttons-block.png)
+![Editor Buttons (folded)](Images/editor-buttons-folded.png)

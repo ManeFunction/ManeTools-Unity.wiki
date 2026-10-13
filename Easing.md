@@ -1,7 +1,7 @@
 Static library of the most common easing equasions in a form of standard `AnimationCurve` for wide compatibility.
 
-![Easing visualization](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing.gif)
-> Better Quality Video: [download](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing.mp4)
+![Easing visualization](Images/easing.gif)
+> Better Quality Video: [download](Images/easing.mp4)
 
 ```csharp
 float weight = Easing.SinOut.Evaluate(t);
@@ -45,7 +45,7 @@ EasingPreset preset = Easing.FindPreset(curve);           // BackOut
 [SerializeField, EasingCurve] private AnimationCurve _easing = Easing.CubicOut.Clone();
 ```
 
-![EasingCurve inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/easing-curve.png)
+![EasingCurve inspector](Images/easing-curve.png)
 
 The inspector shows a dropdown of the presets. Picking one copies its keys into the field. `Custom` shows the curve under the dropdown and keeps the current keys, so a preset is a starting point for your own curve. An empty field shows no selection; picking `Custom` there starts from a linear curve. The field is a plain `AnimationCurve` at runtime; nothing else is stored.
 

@@ -11,7 +11,7 @@ Reference values are the anchor state: particle settings tuned for one rect size
 
 Here is an example of the setup, using [mob-sakai](https://github.com/mob-sakai)'s [ParticleEffectForUGUI](https://github.com/mob-sakai/ParticleEffectForUGUI). It's not required, but it's the best way to handle your particle systems within Canvas, to be sure.
 
-![Particle Scaler example](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/particle-scaler.gif)
+![Particle Scaler example](Images/particle-scaler.gif)
 
 ## Workflow
 
@@ -25,7 +25,7 @@ If bursts are added or removed after the copy, only the bursts that have referen
 
 ## Inspector
 
-![Particle Scaler inspector](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/particle-scaler-inspector.png)
+![Particle Scaler inspector](Images/particle-scaler-inspector.png)
 
 ## Code API
 

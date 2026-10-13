@@ -4,7 +4,7 @@ Editor window **Window → Mane Tools → Color Picker** (`Ctrl/Cmd+Alt+C`), plu
 
 From editor code: `ColorPicker.ShowWindow()`.
 
-![Color Picker screenshot](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/color-picker.png)
+![Color Picker screenshot](Images/color-picker.png)
 
 ## Color Extensions
 
@@ -30,4 +30,4 @@ c = c.SetA(.5f).Shift(-.1f);
 
 Right-click a `Color` field in the inspector → **Copy as a C# code** (`new Color(...)`). The picker window also shows a copyable snippet.
 
-![Copy Color](https://raw.githubusercontent.com/wiki/ManeFunction/ManeTools-Unity/Images/copy-color.png)
+![Copy Color](Images/copy-color.png)
