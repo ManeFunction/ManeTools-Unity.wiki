@@ -15,7 +15,7 @@ The attributes below are in `Mane.Unity`. Type drawers, which do not use an attr
 
 Draws a `string` (stored text) or an `int` (stored index) as a popup. Anything else shows a warning instead of a dropdown.
 
-Fixed list, or a parameterless method or property returning `string[]` (public or private, static or instance, including base types). An empty result falls back to the normal field. A stored value that is not one of the options (unset, removed, or an out-of-range index) shows as empty until you pick one. Dynamic options can be refreshed from the field context menu (**Refresh Options**).
+Fixed list, or a field, property, or parameterless method giving `string[]` (public or private, static or instance, including base types). An instance member is read from the object that holds the field (a nested class or list element) when it is of the given type, otherwise from the inspected object; if neither is, only static members of that type are used. A missing member logs an error once and falls back to the normal field. An empty result falls back to the normal field. A stored value that is not one of the options (unset, removed, or an out-of-range index) shows as empty until you pick one. Dynamic options can be refreshed from the field context menu (**Refresh Options**).
 
 ```csharp
 [DropdownList(typeof(LevelCatalog), nameof(LevelCatalog.GetIds))]

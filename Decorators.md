@@ -17,9 +17,9 @@ All of these attributes are in `Mane.Unity`. They work with or without [[ManeSty
 
 ## InfoBox
 
-Message above the field. An optional bool field, property, or parameterless method controls visibility.
+Message above the field. An optional condition member controls visibility, found like the [AvailableIf](#availableif) provider: a serialized field (any non-default value counts as true), or a bool field, property, or parameterless method.
 
-Default polarity: the box is **shown when that bool is false** (the most common case: a warning you hide once the condition is met). `invertCondition: true` shows it when the bool is true. If the member is missing, the box stays visible and the Console gets a warning.
+Default polarity: the box is **shown when the condition is false** (the most common case: a warning you hide once the condition is met). `invertCondition: true` shows it when the condition is true. With several objects selected, the box shows if any of them needs it. If the member is missing, the box stays visible and the Console gets an error, once.
 
 Types: `Info`, `Warning`, `Error`, `None`.
 
@@ -100,9 +100,11 @@ On a single `ParticleSystem.MinMaxCurve` field they are ignored, so the field ke
 
 Enable, disable (read only), or hide a field.
 
-- Availability provider: bool field, property, or parameterless method. A sibling serialized property also works; any non-default value counts as true (so a bool must be true, a number non-zero, an object assigned).
+- Availability provider: a serialized field next to this one, then one at the top level of the object; any non-default value counts as true (so a bool must be true, a number non-zero, an object assigned). Otherwise a bool field, property, or parameterless method, public or private, static or instance, looked up on the object that holds the field (a nested class or list element) and then on the inspected object, including base types.
 - `invert` flips the resolved value.
 - `hide: true` hides instead of disabling.
+- With several objects selected, the field is available only when it is available on all of them.
+- A missing member logs an error once and leaves the field available.
 
 ```csharp
 [SerializeField] private bool useCustomRadius;
