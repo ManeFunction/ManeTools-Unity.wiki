@@ -69,7 +69,12 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | `LimitedFloatField` | Same as `LimitedIntField`, but decimal. |
 | `ChildFields.CreateRow(field, last)` | Row for a field that belongs to a parent field (see below). |
 
-`UIElementsTools.LoadUSS` / `LoadUXML` load assets next to a script type.
+`UIElementsTools` helps with custom inspectors:
+
+- `LoadUSS` / `LoadUXML` load assets next to a script type.
+- `AddStyleSheet(element, typeof(MyControl))` attaches `MyControl.uss` from next to the script, once per element. The sheet is loaded once and shared; a missing file is logged once.
+- `element.SetVisible(bool)` shows or hides an element through its display style.
+- `field.BindField(serializedObject, "m_Path")` binds a field by property path and logs an error when the path does not exist.
 
 ## Child fields
 
