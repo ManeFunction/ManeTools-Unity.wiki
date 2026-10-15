@@ -75,6 +75,8 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 
 A field that belongs to the field above it, like the curve under an `EasingCurve` dropdown or the fields of a `SerializeInterface` instance, is drawn as a **child field**: a branch mark in a fixed 15px slot, then the field. `ChildFields` gives these the same layout everywhere.
 
+This is the ManeStyle look. In a default inspector a `SerializeInterface` instance follows Unity's own nested fields instead (fold arrow in the margin, children indented, no branch marks), so it sits next to a plain serializable class without looking different.
+
 ![ChildFields example](Images/child-fields.png)
 
 Wrap each child with `ChildFields.CreateRow(field, last)` and add the returned row where the child should go. The row attaches its own stylesheet, so nothing else is needed.
