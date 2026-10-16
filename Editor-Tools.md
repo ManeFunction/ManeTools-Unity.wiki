@@ -40,7 +40,8 @@ An empty or invalid path falls back to the desktop. The Console logs the written
 ## Reference finders
 
 - **GameObject / Assets → Mane Tools → Check Missed Components** — missing scripts and broken references on the selection, prefab, or scene.
-- **Assets → Mane Tools → Search for References** — project only, or project + packages.
+- **Assets → Mane Tools → Search for References** — project only, or project + packages. Finds every asset that references the selected ones: scenes, prefabs, materials, ScriptableObjects, animator controllers, and any other type. It uses Unity's dependency data, so it works with binary-serialized assets and importer settings too.
+- **Search for References (deep)** — the same, plus a search for the asset's GUID in the text of every text file. This also finds GUIDs stored as plain strings, like an Addressables `AssetReference` or your own `string guid` fields; those results are marked "as a GUID in text". It reads every text file in the scope, so it is slower.
 
 Results go to the Console. Click each log entry to highlight the related GameObject (if possible).
 
