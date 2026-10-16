@@ -300,7 +300,7 @@ Vector3 hit = point.ClosestPointOnLine(a, b);
 
 ### IsInPolygon
 
-True when the point is inside a convex polygon, or on its edge. Corners must be in order, clockwise or counter-clockwise. The test uses X and Y only.
+True when the point is inside a convex polygon, or on its edge. A point on the line of an edge but past its ends is outside. Corners must be in order, clockwise or counter-clockwise; a repeated corner is ignored. The test uses X and Y only.
 
 ```csharp
 bool inside = point.IsInPolygon(corners);
