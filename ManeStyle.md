@@ -43,6 +43,7 @@ Subclass `ManeEditor` (`Mane.Unity.Editor`), assign a UXML on the editor script,
 ```csharp
 using Mane.Unity.Editor;
 using UnityEditor;
+using UnityEditor.UIElements;
 using UnityEngine.UIElements;
 
 [CustomEditor(typeof(MyComponent))]
@@ -50,7 +51,9 @@ public class MyComponentEditor : ManeEditor
 {
     protected override void BuildInspector(VisualElement root)
     {
-        // Query named fields from the assigned UXML and bind them.
+        // Query named fields from the assigned UXML and wire them up.
+        SerializedProperty maxWidth = serializedObject.FindProperty("_maxWidth");
+        root.Require<PropertyField>("compactWidthField")?.ShowWhen(() => maxWidth.floatValue > 0f, maxWidth);
     }
 }
 ```
@@ -74,6 +77,8 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 - `LoadUSS` / `LoadUXML` load assets next to a script type.
 - `AddStyleSheet(element, typeof(MyControl))` attaches `MyControl.uss` from next to the script, once per element. The sheet is loaded once and shared; a missing file is logged once.
 - `element.SetVisible(bool)` shows or hides an element through its display style.
+- `element.ShowWhen(condition, properties)` keeps an element shown only while `condition` holds. It is checked right away and again whenever one of the properties changes.
+- `root.Require<T>("name")` finds an element the UXML must have, and logs an error naming it when it is missing.
 - `field.BindField(serializedObject, "m_Path")` binds a field by property path and logs an error when the path does not exist.
 
 ## Child fields

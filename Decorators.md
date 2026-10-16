@@ -34,6 +34,8 @@ private bool IsAssigned => prefab != null;
 
 ![InfoBox example](Images/info-box.png)
 
+In a custom inspector, `InfoBoxDrawer.Create(message, type)` builds the same box without an attribute. Pass an action text and a callback, `InfoBoxDrawer.Create(message, type, "Add", AddComponent)`, to get a button at the right edge of the box.
+
 ## ReadOnly
 
 The field is drawn disabled. Editing is blocked, but you can copy the value.
