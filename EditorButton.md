@@ -2,7 +2,7 @@
 
 ![Editor Buttons](Images/editor-buttons.png)
 
-By default the buttons are drawn at the end of the inspector. Pass the text of a `Header` or `Foldout` as the second parameter, `block`, to draw the button after the last field of that block instead. Inside a foldout it hides with the content; pass `hideWithFoldout: false` to keep it at the bottom of the foldout while it is collapsed. A block ends where the next `Header`, `Space`, or `Foldout` starts. If no field opens a block with that text, the button goes to the end of the inspector and a warning is logged. A `const string` keeps the attribute and the button in sync.
+By default the buttons are drawn at the end of the inspector. Pass the text of a `Header`, `Foldout` or `FeatureToggle` as the second parameter, `block`, to draw the button after the last field of that block instead. Inside a foldout it hides with the content; pass `hideWithFoldout: false` to keep it at the bottom of the foldout while it is collapsed. A button in a `FeatureToggle` block hides while the feature is off. A block ends where the next `Header`, `Space`, `Foldout`, or `FeatureToggle` starts. If no field opens a block with that text, the button goes to the end of the inspector and a warning is logged. A `const string` keeps the attribute and the button in sync.
 
 Custom `ManeEditor` UXML inspectors draw them too, below the UXML. There `block` works only for fields whose `PropertyField` is named `PropertyField:<fieldName>`, as Unity names its default ones. In other custom editors call `EditorButton.AddTo` yourself; calling it twice on one root adds the buttons once.
 

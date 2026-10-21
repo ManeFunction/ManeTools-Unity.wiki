@@ -18,6 +18,11 @@ public class TestComponent : MonoBehaviour
     [Foldout("Advanced")]
     [SerializeField] private float critChance;
     [SerializeField] private float critMultiplier;
+
+    [FeatureToggle("Shield")]
+    [SerializeField] private bool shieldEnabled;
+    [SerializeField] private float shieldPower;
+    [SerializeField] private Color shieldColor;
 }
 ```
 
@@ -28,9 +33,10 @@ In a ManeStyle inspector:
 - `Space` starts a new visual block.
 - `Header("Title")` starts a new block and adds a section title.
 - `NonBreakingSpace` adds the same gap as `Space` but does **not** split: the fields stay in the current block.
-- `Foldout("Title")` starts a `FoldoutBlock` (persisted in EditorPrefs). Fields stay in that foldout until the next `Space` / `Header` / `Foldout`.
+- `Foldout("Title")` starts a `FoldoutBlock` (persisted in EditorPrefs). Fields stay in that foldout until the next `Space` / `Header` / `Foldout` / `FeatureToggle`.
+- `FeatureToggle("Title")` goes on a `bool` field and starts a `FeatureBlock`: the title is a checkbox bound to that field. Without a title, `[FeatureToggle]` uses the field name. The fields after it stay in the block until the next `Space` / `Header` / `Foldout` / `FeatureToggle`, and are hidden while the checkbox is off. The `bool` field itself is not drawn again.
 
-Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path.
+Without `[ManeStyle]`, `Foldout` still draws a stock Unity foldout via the default inspector path, and `FeatureToggle` is a plain bold header above the `bool` field, like `Header`.
 
 ![ManeStyle blocks vs. Default Unity inspector](Images/manestyle-vs-default.png)
 
@@ -65,9 +71,10 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | Type | Use |
 | --- | --- |
 | `ManeEditorStyles.Apply(root)` | Attach USS (`mie-root`, optional field layout). |
-| `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. |
+| `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. Pass a property path as the third argument to start from that field and draw the rest yourself. |
 | `FoldoutBlock` | Framed foldout with persisted state. |
 | `HeaderToggle` | Section checkbox that shows/hides content. |
+| `FeatureBlock` | Framed block with a `HeaderToggle` title; children go to the content the toggle shows and hides. In UXML: `<mie:FeatureBlock header="Title" toggle-path="_isEnabled">`. This is what `FeatureToggle` builds. |
 | `LimitedIntField` | Int field with custom labels for 0 / negative. |
 | `LimitedFloatField` | Same as `LimitedIntField`, but decimal. |
 | `ChildFields.CreateRow(field, last)` | Row for a field that belongs to a parent field (see below). |

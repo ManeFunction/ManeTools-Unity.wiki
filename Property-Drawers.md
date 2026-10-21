@@ -24,7 +24,32 @@ Fixed list, or a field, property, or parameterless method giving `string[]` (pub
 [DropdownList("Easy", "Normal", "Hard")]
 [SerializeField] private string difficulty;
 ```
-![Dropdown List](Images/dropdown-list.png)
+![DropdownList inspector](Images/dropdown-list.png)
+
+## FeatureToggle
+
+Goes on a `bool` field that switches a feature on or off. In the default inspector it draws a bold header like `Header`'s, then the checkbox. In a `[ManeStyle]` inspector it starts a new block like `Header` does, but the title is a checkbox bound to the field, and the fields after it are hidden while it is off. The block ends at the next `Header`, `Space`, `Foldout`, or `FeatureToggle`. See [[ManeStyle]]. Any other field type shows a warning instead.
+
+The header text is optional. `[FeatureToggle]` takes the field name (or its `Label` text), `[FeatureToggle("Title")]` sets it.
+
+It is a drawer, so it takes the one drawer slot of the field: it cannot share a `bool` field with another drawer attribute.
+
+```csharp
+[ManeStyle]
+public class TestComponent : MonoBehaviour
+{
+    [FeatureToggle("Outline")]
+    [SerializeField] private bool outline;
+    [SerializeField] private float outlineSize;
+    [SerializeField] private Color outlineColor;
+
+    [FeatureToggle]
+    [SerializeField] private bool shadow;
+    [SerializeField] private Vector2 shadowOffset;
+}
+```
+
+![FeatureToggle inspector](Images/feature-toggle.png)
 
 ## Item names
 

@@ -4,7 +4,7 @@ Technical information about installation, etc. can be found in the [README.md](h
 
 - [[ManeStyle]] — framed inspectors, `ManeEditor`, foldout blocks
 - [[Decorators]] — InfoBox, ReadOnly, Label, NonBreakingSpace, Prefix/Postfix, AvailableIf; several can share one field
-- [[Property Drawers]] — DropdownList, item names, LayerSelector, LimitedField, EasingCurve; one drawer per field
+- [[Property Drawers]] — DropdownList, FeatureToggle, item names, LayerSelector, LimitedField, EasingCurve; one drawer per field
 - [[EditorButton]] — inspector button for a method (EasyButtons alternative)
 - [[Serializable DateTime]] — UTC date types and calendar popup
 - [[Interface Serialization]] — `SerializeInterface` vs `InterfaceOnly`
