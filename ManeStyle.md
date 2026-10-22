@@ -1,5 +1,7 @@
 `[ManeStyle]` switches the default inspector to Mane layout: framed blocks, a fixed label column, and foldout groups. Put it on a `MonoBehaviour`, a `ScriptableObject`, or a custom inspector type. All `ManeEditor` subclasses inherit it.
 
+To use the layout everywhere without the attribute, turn on **ManeStyle for all** in the `Mane Tools` Scene View overlay (see [[Editor Tools]]). It covers every `MonoBehaviour` and `ScriptableObject` without a custom editor of its own; Unity's built-in components and third-party custom inspectors keep their own look. The toggle is saved per project.
+
 ```csharp
 using Mane.Unity;
 using UnityEngine;

@@ -6,7 +6,10 @@ Menus, overlay, and editor-only helpers.
 
 ![Overlay screenshot](Images/overlay-menu.png)
 
-Includes **Children Transform Freeze**: while enabled, moving a parent keeps active children in world space.
+Includes:
+
+- **Children Transform Freeze**: while enabled, moving a parent keeps active children in world space.
+- **ManeStyle for all**: while enabled, every inspector without a custom editor uses the [[ManeStyle]] layout, as if its type had `[ManeStyle]`. The state is saved per project (in `UserSettings/`, so it stays local and is kept between Editor launches).
 
 ![Mane Tools overlay](Images/mane-tools-overlay.png)
 
