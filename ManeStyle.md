@@ -2,6 +2,10 @@
 
 To use the layout everywhere without the attribute, turn on **ManeStyle for all** in the `Mane Tools` Scene View overlay (see [[Editor Tools]]). It covers every `MonoBehaviour` and `ScriptableObject` without a custom editor of its own; Unity's built-in components and third-party custom inspectors keep their own look. The toggle is saved per project.
 
+![ManeStyle button](Images/mane-style-button.png)
+
+## How blocks split
+
 ```csharp
 using Mane.Unity;
 using UnityEngine;
@@ -27,8 +31,6 @@ public class TestComponent : MonoBehaviour
     [SerializeField] private Color shieldColor;
 }
 ```
-
-## How blocks split
 
 In a ManeStyle inspector:
 
