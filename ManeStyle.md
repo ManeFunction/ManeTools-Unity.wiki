@@ -76,6 +76,7 @@ Do **not** also put `[ManeStyle]` on a type that already has a custom `ManeEdito
 | --- | --- |
 | `ManeEditorStyles.Apply(root)` | Attach USS (`mie-root`, optional field layout). |
 | `ManeInspectorLayout.Fill(...)` | Build default Mane blocks from serialized properties. Pass a property path as the third argument to start from that field and draw the rest yourself. |
+| `ManeInspectorLayout.FieldName(path)` | Name of the element drawn for a field, `PropertyField:<path>`, the same as in Unity's default inspector. Find a field with `root.Q(ManeInspectorLayout.FieldName(path))`. |
 | `FoldoutBlock` | Framed foldout with persisted state. |
 | `HeaderToggle` | Section checkbox that shows/hides content. |
 | `FeatureBlock` | Framed block with a `HeaderToggle` title; children go to the content the toggle shows and hides. In UXML: `<mie:FeatureBlock header="Title" toggle-path="_isEnabled">`. This is what `FeatureToggle` builds. |
