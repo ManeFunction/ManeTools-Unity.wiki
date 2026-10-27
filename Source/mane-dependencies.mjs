@@ -20,6 +20,7 @@ const HIGHLIGHTS = {
     'ManeTools-UnityUI': { node: 'UI', note: 'below', ring: { padX: 55 } },
     'ManeText': { node: 'MT', note: 'right', ring: {} },
     'DOTween-UI-controller': { node: 'DC', note: 'left', ring: { padX: 40 } },
+    'Sound-Maneger': { node: 'SM', note: 'aboveLeft', ring: { padX: 40 } },
 };
 
 export function scheme(d, pkg) {
@@ -30,23 +31,41 @@ export function scheme(d, pkg) {
         UI: { title: 'ManeTools\nUnityUI', ...ours('orange') },
         MT: { title: 'ManeText', ...ours('pink') },
         DC: { title: 'DOTween UI Controller', ...ours('pink') },
+        SM: { title: 'Sound Maneger', ...ours('pink') },
         G: { title: 'Unity UI', sub: '+ TextMeshPro', color: 'blue' },
         T: { title: 'DOTween', sub: 'free or Pro', color: 'green' },
+        A: { title: 'Addressables', sub: 'optional', color: 'blue' },
         E: { title: 'Unity', sub: '6.0.81 or newer', color: 'blue', h: 92 },
         NET: { title: '.NET', color: 'violet', h: 92 },
     });
 
-    // Rows, top to bottom: legend and top-level packages, the family row, then the Unity and .NET slabs.
-    const [y1, y2, y3, y4] = [0, 338, 602, 794];
+    // Rows, top to bottom: the other Mane packages, the family row, then the Unity and .NET slabs and the legend.
+    const [y1, y2, y3, y4] = [0, 290, 554, 746];
     d.sameWidth(N.D, N.U, N.UI);
-    d.sameHeight(N.D, N.U, N.UI, N.G, N.T, N.MT, N.DC);
+    d.sameHeight(N.D, N.U, N.UI, N.G, N.T, N.A, N.MT, N.DC, N.SM);
     d.row([N.D, N.U, N.UI], { x: 30, y: y2, gap: 84 });
     N.G.at(N.UI.right + 128, y2);
     N.T.at(N.G.right + 64, y2);
+    N.A.at(N.T.right + 64, y2);
 
-    const legend = d.legend({
-        x: 0,
-        y: y1,
+    // Sound Maneger sits over the gap between ManeTools-dotNET and ManeTools-Unity, the two it needs.
+    // ManeText sits right of it, over ManeTools-Unity. DOTween UI Controller sits over its two external
+    // targets; its arrow to ManeTools-Unity passes above ManeTools-UnityUI, so nothing crosses.
+    N.SM.cx = N.D.right + 42;
+    N.SM.y = y1;
+    N.MT.at(N.SM.right + 60, y1);
+    N.DC.cx = (N.G.cx + N.T.cx) / 2;
+    N.DC.y = y1;
+
+    // Slabs: Unity starts right of ManeTools-dotNET (which needs only .NET), .NET spans everything.
+    N.E.span(N.D.right + 42, N.A.right);
+    N.E.y = y3;
+    N.NET.span(N.D.x - 30, N.A.right);
+    N.NET.y = y4;
+
+    d.legend({
+        x: N.NET.x,
+        y: N.NET.bottom + 60,
         items: [
             { color: 'orange', fill: 'solid', label: 'ManeTools Family' },
             { color: 'pink', fill: 'solid', label: 'Other Mane packages' },
@@ -54,27 +73,28 @@ export function scheme(d, pkg) {
             { color: 'green', label: 'Third-party asset' },
             { color: 'violet', label: '.NET' },
             { arrow: true, label: 'depends on' },
+            { arrow: true, dashed: true, label: 'optional, switches on when installed' },
         ],
     });
-
-    // ManeText sits right of the legend, over ManeTools-Unity. DOTween UI Controller sits over its
-    // two external targets; its arrow to ManeTools-Unity passes above ManeTools-UnityUI, so nothing crosses.
-    N.MT.at(legend.right + 60, y1);
-    N.DC.cx = (N.G.cx + N.T.cx) / 2;
-    N.DC.y = y1;
-
-    // Slabs: Unity starts right of ManeTools-dotNET (which needs only .NET), .NET spans everything.
-    N.E.span(N.D.right + 42, N.T.right);
-    N.E.y = y3;
-    N.NET.span(N.D.x - 30, N.T.right);
-    N.NET.y = y4;
 
     // Extra label room keeps the circle around ManeTools-dotNET clear of the family label.
     const family = d.group([N.D, N.U, N.UI], { label: 'ManeTools Family', color: 'orange', labelSpace: 70 });
 
-    // Both arrows into ManeTools-Unity come from above: keep their tips apart.
-    d.arrow(N.MT, N.U, { from: 'bottom:0.3', to: 'top:0.45' });
-    d.arrow(N.DC, N.U, { bend: 26, label: 'editor only', labelAt: 0.42 });
+    // Sound Maneger's weak link to Addressables (a version define in its asmdef) runs above the top row.
+    const roof = y1 - 70;
+    d.arrow(N.SM, N.A, {
+        via: [[N.SM.cx, roof], [N.A.cx, roof]],
+        dashed: true,
+        label: 'optional',
+        labelAt: 0.5,
+    });
+    // The way into ManeTools-Dotnet from above is blocked by the family label, so go around the frame's left edge.
+    d.arrow(N.SM, N.D, { via: [[-50, N.SM.cy], [-50, N.D.cy]] });
+    d.arrow(N.SM, N.U, { from: 'bottom:0.7', to: 'top:0.2' });
+
+    // The three arrows into ManeTools-Unity come from above: keep their tips apart.
+    d.arrow(N.MT, N.U, { from: 'bottom:0.3', to: 'top:0.5' });
+    d.arrow(N.DC, N.U, { bend: 26, to: 'top:0.8', label: 'editor only', labelAt: 0.42 });
     d.arrow(N.DC, N.G);
     d.arrow(N.DC, N.T);
     d.arrow(N.UI, N.U);
@@ -84,14 +104,15 @@ export function scheme(d, pkg) {
     d.arrow(N.U, N.E);
     d.arrow(N.G, N.E);
     d.arrow(N.T, N.E);
+    d.arrow(N.A, N.E);
     d.arrow(N.E, N.NET);
 
     if (!pkg) return;
     const h = HIGHLIGHTS[pkg];
     if (!h) throw new Error(`unknown package "${pkg}": use ${Object.keys(HIGHLIGHTS).join(', ')}`);
-    // One canvas for all five variants: the union of their circles, taken from the render layout
-    // (the ManeTools-dotNET circle sets the left edge, the DOTween UI Controller one the top and right).
-    d.include(-25, -54, 1544, 940);
+    // One canvas for all six variants: the union of their circles, taken from the render layout
+    // (the Sound Maneger note sets the left edge, the "optional" arrow the top, the legend the bottom).
+    d.include(-125, -75, 1965, 1220);
     const target = N[h.node];
     const ring = d.circle(target, h.ring);
     const size = 30, top = target.cy - (size * 1.25) / 2;
@@ -101,6 +122,10 @@ export function scheme(d, pkg) {
         d.arrow(note, ring, { color: 'red', width: 3, from: 'top:0.3', to: 'bottom:0.7' });
     } else if (h.note === 'right') {
         const note = d.text('this package', { x: ring.frame().right + 70, y: top, size, color: 'red' });
+        d.arrow(note, ring, { color: 'red', width: 3 });
+    } else if (h.note === 'aboveLeft') {
+        // The left of the box is taken by the arrow around the family frame, so the note goes above it.
+        const note = d.text('this package', { x: ring.frame().x - 50, y: ring.frame().y - 30, size, color: 'red', anchor: 'end' });
         d.arrow(note, ring, { color: 'red', width: 3 });
     } else {
         const note = d.text('this package', { x: ring.frame().x - 70, y: top, size, color: 'red', anchor: 'end' });
