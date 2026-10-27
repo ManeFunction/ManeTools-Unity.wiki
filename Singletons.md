@@ -24,6 +24,16 @@ AudioHub.Instance.Play(clip);
 
 A second instance destroys its GameObject in `Awake` when another is already registered, for example when the scene that holds the singleton is loaded again. If you override `Awake`, call `base.Awake()` first and return when `Instance != this`. Destroyed Unity objects count as not ready.
 
+`Instance` only creates an object in play mode. In edit mode, and while the application is quitting (leaving play mode included), it returns a scene instance if one exists, otherwise null. Teardown code should check first, so it does not get null or touch a singleton that is already gone:
+
+```csharp
+private void OnDestroy()
+{
+    if (AudioHub.IsReady())
+        AudioHub.Instance.Unregister(this);
+}
+```
+
 ## ScriptableSingleton
 
 Looks for a loaded asset first, otherwise creates a hidden runtime instance (`HideAndDontSave`). Prefer assigning an asset and calling `SetInstance` (or cloning it yourself) so play mode does not mutate the project asset.
