@@ -41,3 +41,5 @@ If you are still using IMGUI, you should stop and move to UI Toolkit. That is wh
 Runtime and editor code for the same feature are documented together.
 
 Package id: `com.manefunction.tools-unity`.
+
+![](Images/dependencies.png)
